@@ -1,58 +1,26 @@
-import { useState } from 'react';
-import useTasks from './hooks/useTasks';
+import { useCallback, useState } from 'react';
+import CustomCursor from './components/CustomCursor';
+import Preloader from './components/Preloader';
+import Hero from './components/Hero';
 
 export default function App() {
-  const t = useTasks();
-  const [title, setTitle] = useState('');
+  const [revealed, setRevealed] = useState(false); // curtain starts lifting
+  const [loaded, setLoaded] = useState(false); // curtain gone, remove it
 
-  const submit = async (e) => {
-    e.preventDefault();
-    try {
-      await t.addTask(title);
-      setTitle('');
-    } catch {
-      /* error is shown below */
-    }
-  };
+  const handleReveal = useCallback(() => setRevealed(true), []);
+  const handleDone = useCallback(() => setLoaded(true), []);
 
   return (
-    <div style={{ padding: 24, fontFamily: 'sans-serif' }}>
-      <h1>Connection test</h1>
-      <form onSubmit={submit}>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="New task" />
-        <button>Add</button>
-      </form>
+    <>
+      <CustomCursor />
+      {!loaded && <Preloader onReveal={handleReveal} onDone={handleDone} />}
+      <Hero ready={revealed} />
 
-      {t.error && <p style={{ color: 'crimson' }}>{t.error}</p>}
-      {t.loading && <p>Loading...</p>}
-
-      <p>
-        {['all', 'active', 'completed'].map((f) => (
-          <button key={f} onClick={() => t.setFilter(f)} disabled={t.filter === f}>
-            {f} ({t.counts[f]})
-          </button>
-        ))}
-      </p>
-
-      <ul>
-        {t.tasks.map((task) => (
-          <li key={task._id}>
-            <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>
-              {task.title}
-            </span>{' '}
-            <button onClick={() => t.toggleTask(task._id)}>toggle</button>
-            <button
-              onClick={() => {
-                const next = prompt('Edit task', task.title);
-                if (next) t.editTask(task._id, next).catch(() => {});
-              }}
-            >
-              edit
-            </button>
-            <button onClick={() => t.removeTask(task._id)}>delete</button>
-          </li>
-        ))}
-      </ul>
-    </div>
+      {/* Placeholder: the real task section arrives in Phase 3b */}
+      <main id="tasks" style={{ minHeight: '100vh', padding: '6rem 1.5rem', textAlign: 'center' }}>
+        <p className="eyebrow">Next up</p>
+        <h2 style={{ fontSize: '3rem', marginTop: '1rem' }}>Your tasks go here</h2>
+      </main>
+    </>
   );
 }

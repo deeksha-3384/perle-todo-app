@@ -1,0 +1,75 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__shape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+
+.cursor--dot .cursor__shape {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #d9e6ee);
+  box-shadow: 0 0 0 1px rgba(5, 39, 80, 0.35), 0 2px 8px rgba(5, 39, 80, 0.35);
+}
+
+/* "difference" keeps the ring visible on both light and dark backgrounds */
+.cursor--ring {
+  mix-blend-mode: difference;
+}
+
+.cursor--ring .cursor__shape {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  transition: width 0.45s var(--ease-out), height 0.45s var(--ease-out),
+    background 0.3s, border-color 0.3s;
+}
+
+.cursor--ring.is-active .cursor__shape {
+  width: 62px;
+  height: 62px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cursor--ring.is-labeled {
+  mix-blend-mode: normal;
+}
+
+.cursor--ring.is-labeled .cursor__shape {
+  width: 96px;
+  height: 96px;
+  background: var(--pearl);
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgba(5, 39, 80, 0.25);
+}
+
+.cursor__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--deep-ocean);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.cursor--ring.is-labeled .cursor__label {
+  opacity: 1;
+}
