@@ -1,0 +1,37 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2rem 1rem 1.5rem;
+  text-align: center;
+  animation: fade-up 0.9s var(--ease-out) backwards;
+}
+
+.empty__img {
+  width: clamp(150px, 30vw, 210px);
+  /* "multiply" blends away a slightly off-white image background into the card */
+  mix-blend-mode: multiply;
+  animation: float 6s ease-in-out infinite;
+}
+
+.empty h3 {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+}
+
+.empty h3 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ocean-blue);
+}
+
+.empty p {
+  max-width: 26rem;
+  color: #5d7088;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}

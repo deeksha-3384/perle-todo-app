@@ -1,0 +1,233 @@
+.task {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid rgba(197, 205, 214, 0.55);
+  overflow: hidden;
+  /* "backwards" (not "both") so the hover lift below isn't overridden after the entrance ends */
+  animation: task-in 0.7s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s, border-color 0.4s;
+}
+
+.task:hover {
+  transform: translateY(-3px);
+  border-color: rgba(10, 89, 147, 0.25);
+  box-shadow: 0 18px 40px -18px rgba(5, 39, 80, 0.28);
+}
+
+/* Iridescent sheen that sweeps across on hover */
+.task::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(232, 223, 245, 0.5) 47%,
+    rgba(214, 238, 240, 0.55) 53%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 1s var(--ease-out);
+}
+
+.task:hover::after {
+  transform: translateX(120%);
+}
+
+.task--removing {
+  animation: task-out 0.45s var(--ease-in-out) forwards;
+  pointer-events: none;
+}
+
+/* Pearl checkbox */
+.pearl {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.pearl__orb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid var(--ice-silver);
+  background: radial-gradient(circle at 32% 28%, #fff, #f1ece6 60%, #e4e9ee);
+  transition: border-color 0.4s, background 0.6s, box-shadow 0.6s, transform 0.5s var(--ease-out);
+}
+
+.pearl:hover .orb,
+.pearl:hover .pearl__orb {
+  border-color: var(--ocean-blue);
+  transform: scale(1.08);
+}
+
+.pearl.is-complete .pearl__orb {
+  border-color: transparent;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #fff 0%,
+    #f6f3ee 22%,
+    var(--sheen-lilac) 48%,
+    var(--sheen-aqua) 72%,
+    #9db6c9 100%
+  );
+  box-shadow: 0 6px 16px -4px rgba(10, 89, 147, 0.45), inset -3px -4px 8px rgba(10, 89, 147, 0.2);
+}
+
+.pearl.is-pop .pearl__orb {
+  animation: pearl-pop 0.7s var(--ease-out);
+}
+
+.pearl.is-pop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--ocean-blue);
+  pointer-events: none;
+  animation: ripple 0.8s var(--ease-out) forwards;
+}
+
+/* Text */
+.task__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task__text {
+  font-size: 1.02rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Animated strike-through, drawn as a background line so it can slide in */
+.task__title {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.6s var(--ease-out), color 0.5s;
+}
+
+.task.is-complete .task__title {
+  color: #7d8da1;
+  background-size: 100% 1px;
+}
+
+.task__meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #8a98aa;
+}
+
+.task__edit {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid var(--ocean-blue);
+  outline: none;
+  background: transparent;
+  font-size: 1.02rem;
+  font-weight: 500;
+  padding: 0.2rem 0;
+}
+
+/* Actions */
+.task__actions {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.4s, transform 0.5s var(--ease-out);
+}
+
+.task:hover .task__actions,
+.task:focus-within .task__actions,
+.task.is-editing .task__actions {
+  opacity: 1;
+  transform: none;
+}
+
+/* Touch screens have no hover, so keep the buttons visible */
+@media (hover: none) {
+  .task__actions {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #5d7088;
+  transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--sea-foam);
+  color: var(--deep-ocean);
+  transform: scale(1.08);
+}
+
+.icon-btn--danger:hover:not(:disabled) {
+  background: #f8dfe3;
+  color: #b3394d;
+}
+
+@keyframes task-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes task-out {
+  to {
+    opacity: 0;
+    transform: translateX(40px) scale(0.96);
+    filter: blur(8px);
+  }
+}
+
+@keyframes pearl-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}

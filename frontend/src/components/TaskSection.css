@@ -1,0 +1,177 @@
+.tasks {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem) clamp(5rem, 10vw, 9rem);
+}
+
+/* Soft pearl-coloured glows behind the panel */
+.tasks::before,
+.tasks::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.tasks::before {
+  top: -120px;
+  left: -160px;
+  width: 520px;
+  height: 520px;
+  background: var(--sheen-aqua);
+}
+
+.tasks::after {
+  right: -140px;
+  bottom: -140px;
+  width: 480px;
+  height: 480px;
+  background: var(--sheen-lilac);
+}
+
+.tasks__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.tasks__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.tasks__head .eyebrow {
+  color: var(--ocean-blue);
+}
+
+.tasks__title {
+  margin-top: 0.7rem;
+  font-size: clamp(2.5rem, 6.5vw, 4.4rem);
+}
+
+.tasks__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ocean-blue);
+}
+
+/* Pearls collected */
+.progress {
+  min-width: 170px;
+  text-align: right;
+}
+
+.progress__num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.progress__num span {
+  color: var(--ice-silver);
+}
+
+.progress__label {
+  margin-top: 0.4rem;
+  font-size: 0.66rem;
+}
+
+.progress__bar {
+  display: block;
+  height: 3px;
+  margin-top: 0.8rem;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--ice-silver);
+}
+
+.progress__fill {
+  display: block;
+  height: 100%;
+  width: var(--p);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ocean-blue), #7fb8d6);
+  transition: width 0.9s var(--ease-out);
+}
+
+/* Main card */
+.panel {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: 28px;
+  background: var(--ivory);
+  border: 1px solid rgba(197, 205, 214, 0.6);
+  box-shadow: 0 30px 80px -30px rgba(5, 39, 80, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.panel.reveal {
+  transition-delay: 0.12s;
+}
+
+/* Error banner */
+.tasks__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 16px;
+  background: #fbeaed;
+  color: #8f2a3b;
+  font-size: 0.9rem;
+  animation: fade-up 0.5s var(--ease-out);
+}
+
+.tasks__error-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tasks__error-actions button {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tasks__error-actions button:last-child {
+  font-size: 1.4rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* Shared helpers */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .progress {
+    text-align: left;
+  }
+}

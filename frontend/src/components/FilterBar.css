@@ -1,0 +1,65 @@
+.filter {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 1.4rem 0 1rem;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(207, 227, 230, 0.35);
+  border: 1px solid rgba(197, 205, 214, 0.5);
+}
+
+/* One pill, three equal slots: sliding it is just a translateX of 0, 100% or 200% */
+.filter__pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 3);
+  border-radius: 999px;
+  background: var(--deep-ocean);
+  box-shadow: 0 8px 20px -8px rgba(5, 39, 80, 0.6);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform 0.6s var(--ease-out);
+}
+
+.filter__btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+
+.filter__btn.is-active {
+  color: var(--pearl);
+}
+
+.filter__count {
+  min-width: 1.4rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(5, 39, 80, 0.08);
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  transition: background 0.4s;
+}
+
+.filter__btn.is-active .filter__count {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 480px) {
+  .filter__btn {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    gap: 0.3rem;
+  }
+}
