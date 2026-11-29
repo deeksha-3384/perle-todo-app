@@ -24,7 +24,8 @@
   background-size: cover;
   background-position: center;
   transform: scale(1.18);
-  transition: transform 2.8s var(--ease-out);
+  translate: calc(var(--tx, 0) * -18px) calc(var(--ty, 0) * -12px);
+  transition: transform 2.8s var(--ease-out), translate 1.2s var(--ease-out);
 }
 
 .hero--ready .hero__image {
@@ -41,6 +42,26 @@
     rgba(5, 39, 80, 0.18) 42%,
     rgba(5, 39, 80, 0.55) 100%
   );
+}
+/* Soft pearl light that follows the cursor */
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 380px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(214, 238, 240, 0.12) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.hero.is-hovering .hero__glow {
+  opacity: 1;
 }
 
 /* Navigation */

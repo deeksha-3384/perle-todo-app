@@ -30,7 +30,44 @@ export default function Hero({ ready }) {
       cancelAnimationFrame(frame);
     };
   }, []);
+    // Hover: a soft light follows the cursor and the ocean drifts the opposite way
+  useEffect(() => {
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHover || reduceMotion) return;
 
+    const hero = heroRef.current;
+    let frame = 0;
+
+    const onMove = (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        hero.style.setProperty('--mx', `${x}px`);
+        hero.style.setProperty('--my', `${y}px`);
+        hero.style.setProperty('--tx', (x / rect.width - 0.5) * 2); // -1 to 1
+        hero.style.setProperty('--ty', (y / rect.height - 0.5) * 2);
+      });
+    };
+    const onEnter = () => hero.classList.add('is-hovering');
+    const onLeave = () => {
+      hero.classList.remove('is-hovering');
+      hero.style.setProperty('--tx', 0);
+      hero.style.setProperty('--ty', 0);
+    };
+
+    hero.addEventListener('mousemove', onMove);
+    hero.addEventListener('mouseenter', onEnter);
+    hero.addEventListener('mouseleave', onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      hero.removeEventListener('mousemove', onMove);
+      hero.removeEventListener('mouseenter', onEnter);
+      hero.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
   const scrollToTasks = () =>
     document.getElementById('tasks')?.scrollIntoView({ behavior: 'smooth' });
 
@@ -40,6 +77,7 @@ export default function Hero({ ready }) {
         <div className="hero__image" style={{ backgroundImage: `url(${heroImage})` }} />
       </div>
       <div className="hero__veil" />
+      <div className="hero__glow" aria-hidden="true" />
 
       <nav className="hero__nav">
         <span className="hero__logo">Perle</span>
