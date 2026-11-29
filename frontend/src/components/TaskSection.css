@@ -175,3 +175,32 @@
     text-align: left;
   }
 }
+/* Decorative crystal floating beside the panel */
+.tasks__crystal {
+  position: absolute;
+  top: clamp(1rem, 4vw, 3rem);
+  right: clamp(-3rem, -2vw, 0rem);
+  z-index: -1;
+  width: clamp(130px, 20vw, 280px);
+  opacity: 0.9;
+  pointer-events: none;
+  mix-blend-mode: multiply; /* blends a slightly off-white image background into the page */
+  animation: crystal-float 8s ease-in-out infinite;
+}
+
+@keyframes crystal-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(3deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .tasks__crystal {
+    opacity: 0.45;
+    top: 0;
+  }
+}

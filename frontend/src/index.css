@@ -99,3 +99,12 @@ img {
     scroll-behavior: auto !important;
   }
 }
+:focus-visible {
+  outline: 2px solid var(--ocean-blue);
+  outline-offset: 3px;
+}
+
+.hero :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--pearl);
+}

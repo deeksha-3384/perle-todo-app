@@ -1,0 +1,104 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--pearl);
+  padding: clamp(7rem, 14vw, 11rem) clamp(1.25rem, 5vw, 4rem) 2rem;
+}
+
+.footer__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+}
+
+.footer__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 39, 80, 0.7), rgba(5, 39, 80, 0.88));
+}
+
+.footer__wave {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(50px, 8vw, 110px);
+  fill: var(--pearl);
+}
+
+.footer__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer__quote {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  line-height: 1.1;
+}
+
+.footer__quote em {
+  font-style: italic;
+  color: var(--sea-foam);
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 243, 238, 0.4);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.4s, color 0.4s, border-color 0.4s, transform 0.3s ease-out;
+}
+
+.footer__top:hover {
+  background: var(--pearl);
+  color: var(--deep-ocean);
+  border-color: var(--pearl);
+}
+
+.footer__top svg {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.footer__top:hover svg {
+  transform: translateY(-4px);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(246, 243, 238, 0.2);
+}
+
+.footer__logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.footer__note {
+  font-size: 0.66rem;
+  opacity: 0.75;
+}

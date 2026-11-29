@@ -5,6 +5,7 @@ import FilterBar from './FilterBar';
 import TaskList from './TaskList';
 import EmptyState from './EmptyState';
 import './TaskSection.css';
+import crystal from '../assets/images/crystal-accent.png';
 
 export default function TaskSection() {
   const {
@@ -31,6 +32,7 @@ export default function TaskSection() {
 
   return (
     <section id="tasks" className="tasks">
+        <img className="tasks__crystal" src={crystal} alt="" aria-hidden="true" />
       <div className="tasks__inner">
         <div ref={headRef} className="tasks__head">
           <div>
